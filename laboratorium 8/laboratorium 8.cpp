@@ -37,6 +37,50 @@ struct Produkt {
 	int ilosc = 0;
 };
 
+//zad.6
+struct Student {
+	string imie;
+	string nazwisko;
+	double ocena = 0;
+};
+
+//zad.7
+struct DataUrodzenia {
+	int dzien = 0;
+	int miesiac = 0;
+	int rok = 0;
+};
+struct Osoba {
+	string imie;
+	string nazwisko;
+	DataUrodzenia data;
+};
+
+struct Punkt{
+int x = 0;
+int y = 0;
+};
+Punkt utworzPunkt(int x, int y) {
+	Punkt p;
+	p.x = x;
+	p.y = y;
+	return p;
+}
+void Zadanie8() {
+	int x1;
+	int y1;
+	int x2;
+	int y2;
+	cout << "Podaj wspolrzedne pierwszego punktu:" << endl;
+	cin >> x1 >> y1;
+	cout << endl;
+	cout << "Podaj wspolrzedne drugiego punktu:" << endl;
+	cin >> x2 >> y2;
+	Punkt p1 = utworzPunkt(x1, y1);
+	Punkt p2 = utworzPunkt(x2, y2);
+	cout << "Pierwszy punkt to: (" << p1.x << " , " << p1.y << ")" << endl;
+	cout << "Drugi punkt to: (" << p2.x << " , " << p2.y << ")" << endl;
+}
 
 int main() {
 	//zad.1
@@ -86,48 +130,79 @@ int main() {
 }*/
 
 //zad.5
-	struct Produkt produkt_1;
-	produkt_1.nazwa;
-	produkt_1.cena;
-	produkt_1.ilosc;
-	cout << "Podaj nazwe, cene i ilosc sztuk produktu pierwszego:" << endl;
-	cin >> produkt_1.nazwa >> produkt_1.cena >> produkt_1.ilosc;
-	cout << endl;
-	Produkt produkt_2;
-	produkt_2.nazwa;
-	produkt_2.cena;
-	produkt_2.ilosc;
-	cout << "Podaj nazwe, cene i ilosc sztuk produktu drugiego:" << endl;
-	cin >> produkt_2.nazwa >> produkt_2.cena >> produkt_2.ilosc;
-	cout << endl;
-	Produkt produkt_3;
-	produkt_3.nazwa;
-	produkt_3.cena;
-	produkt_3.ilosc;
-	cout << "Podaj nazwe, cene i ilosc sztuk produktu trzeciego:" << endl;
-	cin >> produkt_3.nazwa >> produkt_3.cena >> produkt_3.ilosc;
-	cout << endl;
-	Produkt produkt_4;
-	produkt_4.nazwa;
-	produkt_4.cena;
-	produkt_4.ilosc;
-	cout << "Podaj nazwe, cene i ilosc sztuk produktu czwartego:" << endl;
-	cin >> produkt_4.nazwa >> produkt_4.cena >> produkt_4.ilosc;
-	cout << endl;
-	Produkt produkt_5;
-	produkt_5.nazwa;
-	produkt_5.cena;
-	produkt_5.ilosc;
-	cout << "Podaj nazwe, cene i ilosc sztuk produktu piatego:" << endl;
-	cin >> produkt_5.nazwa >> produkt_5.cena >> produkt_5.ilosc;
+	/*struct Produkt produkt[5];
+	for (int i = 0; i < 5; i++) {
+		cout << "Podaj nazwe, cene i ilosc sztuk " << i+1 <<" produktu:"<<endl;
+		cin >> produkt[i].nazwa >> produkt[i].cena >> produkt[i].ilosc;
+	}
+	cout <<setw(15)<< "Nazwa"
+		 << setw(10) << "Cena"
+		 << setw(10) << "Ilosc" << endl;
+	cout << "---------------------------------------------" << endl;
+	for (int i = 0; i < 5;i++) {
+		cout << setw(15) << produkt[i].nazwa
+			<< setw(10) << produkt[i].cena
+			<< setw(10) << produkt[i].ilosc << endl;
+	} cout << endl;
+	double wartosc = 0;
+	for (int i = 0; i < 5;i++) {
+		wartosc += produkt[i].cena * produkt[i].ilosc;
+	}
 
-	cout << "Nazwa" << setw(5) << "Cena" << setw(5) << "Ilosc" << endl;
-
-
-
-	double wartosc = (produkt_1.cena * produkt_1.ilosc) + (produkt_2.cena * produkt_2.ilosc) + (produkt_3.cena * produkt_3.ilosc) +
-		(produkt_4.cena * produkt_4.ilosc) + (produkt_5.cena * produkt_5.ilosc);
 	cout << "Wartosc wszystkich produktow w magazynie wynosi: " << wartosc << endl;
+}*/
+
+//zad.6
+	/*struct Student student[5];
+	for (int i = 0; i < 5; i++) {
+		cout << "Podaj imie, nazwisko i ocene koncowa " << i + 1 << " studenta" << endl;
+		cin >> student[i].imie >> student[i].nazwisko >> student[i].ocena;
+	}
+	cout << setw(15) << "Imie"
+		<< setw(10) << "Nazwisko"
+		<< setw(10) << "Ocena" << endl;
+	cout << "-----------------------------------------------" << endl;
+	for (int i = 0; i < 5; i++) {
+		cout << setw(15) << student[i].imie
+			<< setw(10) << student[i].nazwisko
+			<< setw(10) << student[i].ocena << endl;
+	} cout << endl;
+	double srednia = 0;
+	int max = 0;
+
+	for (int i = 0; i < 5; i++) {
+		srednia = srednia + student[i].ocena;
+		if (student[i].ocena > student[max].ocena) {
+			max = i;
+		}
+	}
+	srednia = srednia / 5;
+	cout << "Srednia ocen wynosi: " << srednia << endl;
+	cout << "Student z najwyzsza ocena to: " << student[max].imie<<" "<<student[max].nazwisko << endl;
+	for (int i = 0; i < 5; i++) {
+		if (student[i].ocena > srednia) {
+			cout << student[i].imie << " " << student[i].nazwisko << " ma ocene powyzej sredniej" << endl;
+		}
+	}
+}
+
+//zad.7
+	/*struct Osoba osoba;
+	cout << "Podaj imie i nazwisko osoby: " << endl;
+	cin >> osoba.imie >> osoba.nazwisko;
+	cout << endl;
+
+	cout << "Poaj date urodzenia osoby: " << endl;
+	cin >> osoba.data.dzien >> osoba.data.miesiac >> osoba.data.rok;
+
+	cout << "Imie: " << osoba.imie << endl;
+	cout << "Nazwisko: " << osoba.nazwisko << endl;
+	cout << "Data urodzenia: " << osoba.data.dzien << "." << osoba.data.miesiac << "." << osoba.data.rok << endl;
+}*/
+
+
+//zad.8
+	Zadanie8();
 }
 
 	 
